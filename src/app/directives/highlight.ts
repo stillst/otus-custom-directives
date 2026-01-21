@@ -8,9 +8,12 @@ import { Directive, ElementRef, inject, input } from '@angular/core';
   },
 })
 export class HighlightDirective {
-  private el = inject(ElementRef);
+  private readonly el = inject(ElementRef);
 
-  readonly appHighlight = input<string>('yellow');
+  //Чтобы задать дефолтное значение необходим transform
+  readonly appHighlight = input<string, string>('yellow', {
+    transform: (value: string) => value || "yellow"
+  });
 
   onMouseEnter() {
     this.highlight(this.appHighlight());
