@@ -1,12 +1,17 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { HighlightDirective } from '../../directives/highlight';
 
 @Component({
   selector: 'app-highlight-demo',
-  imports: [HighlightDirective],
+  standalone: true,
+  imports: [HighlightDirective, RouterLink],
   template: `
     <div class="container">
       <header>
+        <div class="nav-back">
+          <a routerLink="/" class="btn-back">← Back to Home</a>
+        </div>
         <h1>Highlight Directive Demo</h1>
         <p>
           Hover over the elements below to see the <code>appHighlight</code> directive in action!
@@ -58,6 +63,22 @@ import { HighlightDirective } from '../../directives/highlight';
     .container {
       max-width: 800px;
       width: 100%;
+    }
+
+    .nav-back {
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+
+    .btn-back {
+      color: #6366f1;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .btn-back:hover {
+      color: #4f46e5;
     }
 
     header {
