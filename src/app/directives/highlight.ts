@@ -1,4 +1,4 @@
-import { Directive, ElementRef, inject, input } from '@angular/core';
+import { Directive, ElementRef, inject, input, Renderer2 } from '@angular/core';
 
 @Directive({
   selector: '[appHighlight]',
@@ -9,10 +9,11 @@ import { Directive, ElementRef, inject, input } from '@angular/core';
 })
 export class HighlightDirective {
   private readonly el = inject(ElementRef);
+  private readonly renderer = inject(Renderer2);
 
   //Чтобы задать дефолтное значение необходим transform
   readonly appHighlight = input<string, string>('yellow', {
-    transform: (value: string) => value || "yellow"
+    transform: (value: string) => value || 'yellow',
   });
 
   onMouseEnter() {
@@ -24,6 +25,8 @@ export class HighlightDirective {
   }
 
   private highlight(color: string) {
-    this.el.nativeElement.style.backgroundColor = color;
+    //можно и так, но лучше трансформ
+    //this.el.nativeElement.style.backgroundColor = color;
+    this.renderer.setStyle(this.el.nativeElement, 'background-color', color);
   }
 }
