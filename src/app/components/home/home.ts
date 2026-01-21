@@ -13,6 +13,7 @@ import { RouterLink } from '@angular/router';
 
         <div class="actions">
           <a routerLink="/highlight" class="btn-primary"> Explore Highlight Directive </a>
+          <a routerLink="/disable-interaction" class="btn-secondary"> Disable Interaction Demo </a>
         </div>
       </div>
     </div>
@@ -53,10 +54,15 @@ import { RouterLink } from '@angular/router';
       line-height: 1.6;
     }
 
-    .btn-primary {
+    .actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
       display: inline-block;
-      background: white;
-      color: #4338ca;
       padding: 1rem 2rem;
       border-radius: 0.75rem;
       font-weight: 700;
@@ -68,9 +74,26 @@ import { RouterLink } from '@angular/router';
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
 
-    .btn-primary:hover {
+    .btn-primary {
+      background: white;
+      color: #4338ca;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
     }
   `,
 })

@@ -1,0 +1,69 @@
+<div class="demo-container">
+  <h2>Демонстрация директивы DisableInteraction</h2>
+
+  <div class="controls">
+    <button (click)="isDisabled.set(!isDisabled())">
+      {{ isDisabled() ? 'Разблокировать' : 'Заблокировать' }} взаимодействие
+    </button>
+  </div>
+
+  <div class="test-area">
+    <section>
+      <h4>1. Групповая блокировка (Контейнер)</h4>
+      <div class="interactive-box" [appDisableInteraction]="isDisabled()" (click)="logClick()">
+        <h3>Интерактивный блок</h3>
+        <p>Блокирует всё содержимое сразу.</p>
+        <button (click)="$event.stopPropagation(); logClick('Внутренняя кнопка')">
+          Внутренняя кнопка
+        </button>
+        <input type="text" placeholder="Введите что-нибудь..." (input)="logInput($event)" />
+      </div>
+    </section>
+
+    <div class="simple-examples">
+      <section>
+        <h4>2. Одиночная кнопка</h4>
+        <button
+          class="btn-demo"
+          [appDisableInteraction]="isDisabled()"
+          (click)="logClick('Одиночная кнопка')"
+        >
+          Кнопка под директивой
+        </button>
+      </section>
+
+      <section>
+        <h4>3. Одиночная всегда заблокированная кнопка</h4>
+        <button
+          class="btn-demo"
+          appDisableInteraction
+          (click)="logClick('Одиночная кнопка')"
+        >
+          Кнопка под директивой
+        </button>
+      </section>
+
+      <section>
+        <h4>4. Одиночный инпут</h4>
+        <input
+          type="text"
+          placeholder="Попробуй напечатать..."
+          [appDisableInteraction]="isDisabled()"
+          (input)="logInput($event)"
+        />
+      </section>
+    </div>
+
+    @if (logs().length > 0) {
+      <div class="logs">
+        <h4>Лог событий:</h4>
+        <ul>
+          @for (log of logs(); track $index) {
+            <li>{{ log }}</li>
+          }
+        </ul>
+        <button class="clear-btn" (click)="logs.set([])">Очистить лог</button>
+      </div>
+    }
+  </div>
+</div>
