@@ -25,5 +25,11 @@
       <h3>Bound Highlight</h3>
       <p>My color is bound via <code>[appHighlight]</code>.</p>
     </div>
+
+    <!-- Highlight with Delay -->
+    <div class="card" appHighlight="orange" [delay]="1000">
+      <h3>Delayed Reset</h3>
+      <p>I turn orange on hover, but my color stays for 2 seconds after you leave!</p>
+    </div>
   </div>
 </div>
