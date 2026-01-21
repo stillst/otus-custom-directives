@@ -1,0 +1,35 @@
+<div class="container">
+  <header>
+    <div class="nav-back">
+      <a routerLink="/" class="btn-back">← Back to Home</a>
+    </div>
+    <h1>Highlight Directive Demo</h1>
+    <p>Hover over the elements below to see the <code>appHighlight</code> directive in action!</p>
+  </header>
+
+  <div class="demo-grid">
+    <!-- Standard Hover with Default Color (Yellow) -->
+    <div class="card" appHighlight>
+      <h3>Default Highlight</h3>
+      <p>I turn yellow on hover because that's the default color.</p>
+    </div>
+
+    <!-- Hover with Custom Color String -->
+    <div class="card" appHighlight="cyan">
+      <h3>Cyan Highlight</h3>
+      <p>I highlighted myself with a custom color string: <code>cyan</code>.</p>
+    </div>
+
+    <!-- Hover with Color passed via defaultColor input -->
+    <div class="card" appHighlight>
+      <h3>Hex Code Highlight</h3>
+      <p>I use a hex code via the <code>defaultColor</code> input: <code>#ffcccc</code>.</p>
+    </div>
+
+    <!-- Dynamic Highlight using a variable (emulated here) -->
+    <div class="card" [appHighlight]="'lime'">
+      <h3>Bound Highlight</h3>
+      <p>My color is bound via <code>[appHighlight]</code>.</p>
+    </div>
+  </div>
+</div>
