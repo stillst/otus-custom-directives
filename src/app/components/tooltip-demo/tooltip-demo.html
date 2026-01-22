@@ -1,0 +1,32 @@
+<div class="demo-container">
+  <h1>Пример использования Tooltip Directive</h1>
+
+  <div class="demo-grid">
+    <div class="demo-item">
+      <h3>Обычная кнопка</h3>
+      <button appTooltip="Это полезная подсказка для кнопки">Наведи на меня</button>
+    </div>
+
+    <div class="demo-item">
+      <h3>Текстовая ссылка</h3>
+      <p>
+        Вы можете добавить подсказку даже к
+        <span class="highlight" appTooltip="Подсказка для части текста">слову в предложении</span>.
+      </p>
+    </div>
+
+    <div class="demo-item">
+      <h3>Длинный текст</h3>
+      <div
+        class="card"
+        appTooltip="Этот тултип может содержать довольно длинное описание, которое автоматически переносится на несколько строк для удобства чтения."
+      >
+        Карточка с длинной подсказкой
+      </div>
+    </div>
+  </div>
+
+  <div class="navigation">
+    <a href="/">На главную</a>
+  </div>
+</div>

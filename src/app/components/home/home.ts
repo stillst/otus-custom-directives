@@ -14,6 +14,7 @@ import { RouterLink } from '@angular/router';
         <div class="actions">
           <a routerLink="/highlight" class="btn-primary"> Explore Highlight Directive </a>
           <a routerLink="/disable-interaction" class="btn-secondary"> Disable Interaction Demo </a>
+          <a routerLink="/tooltip" class="btn-tooltip"> Tooltip Demo </a>
         </div>
       </div>
     </div>
@@ -94,6 +95,27 @@ import { RouterLink } from '@angular/router';
 
     .btn-secondary:hover {
       background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-tooltip {
+      display: inline-block;
+      padding: 1rem 2rem;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-tooltip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+      background: #059669;
     }
   `,
 })
