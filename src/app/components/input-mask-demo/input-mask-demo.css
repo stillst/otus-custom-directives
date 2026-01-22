@@ -1,0 +1,55 @@
+.demo-container {
+  padding: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.mask-section {
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+h3 span {
+  font-family: monospace;
+  background: #eee;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #d63384;
+}
+
+.mask-input {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  margin-top: 0.5rem;
+}
+
+.mask-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.mask-input::placeholder {
+  color: #aaa;
+}

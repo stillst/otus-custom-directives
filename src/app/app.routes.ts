@@ -3,10 +3,12 @@ import { HighlightDemo } from './components/highlight-demo/highlight-demo';
 import { HomeComponent } from './components/home/home';
 import { DisableInteractionDemo } from './components/disable-interaction-demo/disable-interaction-demo';
 import { TooltipDemo } from './components/tooltip-demo/tooltip-demo';
+import { InputMaskDemo } from './components/input-mask-demo/input-mask-demo';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'highlight', component: HighlightDemo },
   { path: 'disable-interaction', component: DisableInteractionDemo },
   { path: 'tooltip', component: TooltipDemo },
+  { path: 'input-mask', component: InputMaskDemo },
 ];
