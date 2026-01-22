@@ -19,6 +19,7 @@ import { RouterLink } from '@angular/router';
           <a routerLink="/intersection" class="btn-intersection"> Intersection Demo </a>
           <a routerLink="/metrics" class="btn-metrics"> Metrics Demo </a>
           <a routerLink="/confirm" class="btn-confirm"> Action Confirmation </a>
+          <a routerLink="/mat-button-color" class="btn-mat-color"> Mat Button Color </a>
         </div>
       </div>
     </div>
@@ -72,7 +73,8 @@ import { RouterLink } from '@angular/router';
     .btn-mask,
     .btn-intersection,
     .btn-metrics,
-    .btn-confirm {
+    .btn-confirm,
+    .btn-mat-color {
       display: inline-block;
       padding: 1rem 2rem;
       border-radius: 0.75rem;
@@ -122,12 +124,19 @@ import { RouterLink } from '@angular/router';
       color: white;
     }
 
+    .btn-mat-color {
+      background: linear-gradient(45deg, #ff6b6b, #feca57);
+      color: white;
+    }
+
     .btn-primary:hover,
     .btn-secondary:hover,
     .btn-tooltip:hover,
     .btn-mask:hover,
     .btn-intersection:hover,
-    .btn-metrics:hover {
+    .btn-metrics:hover,
+    .btn-confirm:hover,
+    .btn-mat-color:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
     }
@@ -154,6 +163,10 @@ import { RouterLink } from '@angular/router';
 
     .btn-confirm:hover {
       background: #2563eb;
+    }
+
+    .btn-mat-color:hover {
+      background: linear-gradient(45deg, #ee5a5a, #f5b84d);
     }
   `,
 })

@@ -1,0 +1,91 @@
+<div class="demo-container">
+  <header class="demo-header">
+    <a routerLink="/" class="back-link">← На главную</a>
+    <h1>Mat Button Color Directive</h1>
+    <p class="subtitle">
+      Директива для изменения цвета кнопок Angular Material на кастомные цвета, которые не
+      поддерживаются темой Material Design
+    </p>
+  </header>
+
+  <main class="demo-content">
+    <!-- Секция: Базовые примеры -->
+    <section class="demo-section">
+      <h2>🎨 Кастомные цвета</h2>
+      <p class="section-description">
+        Angular Material поддерживает только <code>primary</code>, <code>accent</code> и
+        <code>warn</code>. С нашей директивой можно использовать любой цвет!
+      </p>
+
+      <div class="button-grid">
+        <button mat-raised-button appMatButtonColor="#ff5722">Deep Orange</button>
+        <button mat-raised-button appMatButtonColor="#e91e63">Pink</button>
+        <button mat-raised-button appMatButtonColor="#009688">Teal</button>
+        <button mat-raised-button appMatButtonColor="#cddc39">Lime</button>
+        <button mat-raised-button appMatButtonColor="#9c27b0">Purple</button>
+        <button mat-raised-button appMatButtonColor="#00bcd4">Cyan</button>
+      </div>
+    </section>
+
+    <!-- Секция: Типы кнопок -->
+    <section class="demo-section">
+      <h2>📦 Разные типы кнопок Material</h2>
+      <p class="section-description">Директива работает со всеми типами кнопок Angular Material</p>
+
+      <div class="button-grid">
+        <button mat-button appMatButtonColor="#ff5722">mat-button</button>
+        <button mat-raised-button appMatButtonColor="#ff5722">mat-raised-button</button>
+        <button mat-flat-button appMatButtonColor="#ff5722">mat-flat-button</button>
+        <button mat-stroked-button appMatButtonColor="#ff5722" textColor="#ff5722">
+          mat-stroked-button
+        </button>
+        <button mat-fab appMatButtonColor="#ff5722">
+          <mat-icon>favorite</mat-icon>
+        </button>
+        <button mat-mini-fab appMatButtonColor="#ff5722">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+    </section>
+
+    <!-- Секция: Динамический цвет -->
+    <section class="demo-section">
+      <h2>🔄 Динамическое изменение цвета</h2>
+      <p class="section-description">Цвет можно менять программно через Signal</p>
+
+      <div class="dynamic-demo">
+        <button mat-raised-button [appMatButtonColor]="dynamicColor()" class="large-button">
+          Динамическая кнопка
+        </button>
+
+        <div class="color-picker">
+          @for (color of customColors; track color.value) {
+            <button
+              class="color-swatch"
+              [style.background-color]="color.value"
+              [class.active]="dynamicColor() === color.value"
+              (click)="setDynamicColor(color.value)"
+              [title]="color.name"
+            ></button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция: Код -->
+    <section class="demo-section code-section">
+      <h2>💻 Пример использования</h2>
+
+      <pre class="code-block"><code>&lt;!-- Простое использование с HEX цветом --&gt;
+&lt;button mat-raised-button appMatButtonColor="#ff5722"&gt;
+  Deep Orange Button
+&lt;/button&gt;
+
+
+&lt;!-- Динамический цвет через Signal --&gt;
+&lt;button mat-raised-button [appMatButtonColor]="colorSignal()"&gt;
+  Dynamic Button
+&lt;/button&gt;</code></pre>
+    </section>
+  </main>
+</div>
