@@ -1,0 +1,45 @@
+<div class="demo-container">
+  <header>
+    <h1>Intersection Observer Directive</h1>
+    <p>Scroll down to see the magic. Elements will react when they enter the viewport.</p>
+  </header>
+
+  <div class="status-panel">
+    <p>
+      Last status update: <span class="highlight">{{ lastStatus() }}</span>
+    </p>
+  </div>
+
+  <div class="spacer">Scroll Down</div>
+
+  <div class="grid">
+    @for (item of items; track item) {
+      <div
+        class="card"
+        [appIntersection]="{ threshold: 0.5 }"
+        (intersect)="onIntersect($event, item)"
+        [class.visible]="visibleItems().has(item)"
+      >
+        <div class="card-content">
+          <h3>Item #{{ item }}</h3>
+          <p>{{ visibleItems().has(item) ? 'I am visible!' : 'I am hidden...' }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="once-example">
+    <h2>"Run Once" Example</h2>
+    <p>This element will trigger only the first time it becomes visible.</p>
+    <div
+      class="special-card"
+      [appIntersection]="{ once: true, threshold: 0.1 }"
+      (intersect)="onSpecialIntersect($event)"
+      [class.triggered]="specialTriggered()"
+    >
+      {{ specialTriggered() ? '✨ Triggered and Observer Disconnected!' : 'Wait for it...' }}
+    </div>
+  </div>
+
+  <div class="spacer">Space for more scrolling...</div>
+</div>
