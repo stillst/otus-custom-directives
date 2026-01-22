@@ -18,6 +18,7 @@ import { RouterLink } from '@angular/router';
           <a routerLink="/input-mask" class="btn-mask"> Input Mask Demo </a>
           <a routerLink="/intersection" class="btn-intersection"> Intersection Demo </a>
           <a routerLink="/metrics" class="btn-metrics"> Metrics Demo </a>
+          <a routerLink="/confirm" class="btn-confirm"> Action Confirmation </a>
         </div>
       </div>
     </div>
@@ -70,7 +71,8 @@ import { RouterLink } from '@angular/router';
     .btn-tooltip,
     .btn-mask,
     .btn-intersection,
-    .btn-metrics {
+    .btn-metrics,
+    .btn-confirm {
       display: inline-block;
       padding: 1rem 2rem;
       border-radius: 0.75rem;
@@ -115,6 +117,11 @@ import { RouterLink } from '@angular/router';
       color: white;
     }
 
+    .btn-confirm {
+      background: #3b82f6;
+      color: white;
+    }
+
     .btn-primary:hover,
     .btn-secondary:hover,
     .btn-tooltip:hover,
@@ -143,6 +150,10 @@ import { RouterLink } from '@angular/router';
 
     .btn-metrics:hover {
       background: #db2777;
+    }
+
+    .btn-confirm:hover {
+      background: #2563eb;
     }
   `,
 })

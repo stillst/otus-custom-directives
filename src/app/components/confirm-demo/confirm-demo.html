@@ -1,0 +1,49 @@
+<div class="demo-container">
+  <header>
+    <h1>Директива подтверждения действия</h1>
+    <p class="subtitle">
+      Используйте <code>appConfirm</code> для предотвращения случайных действий пользователя.
+    </p>
+  </header>
+
+  <section class="demo-card">
+    <h2>Примеры использования</h2>
+
+    <div class="actions">
+      <div class="action-item">
+        <label>Удаление (сообщение по умолчанию):</label>
+        <button class="btn btn-danger" appConfirm (click)="onDelete()">Удалить файл</button>
+      </div>
+
+      <div class="action-item">
+        <label>Кастомное сообщение:</label>
+        <button
+          class="btn btn-warning"
+          [appConfirm]="'Вы действительно хотите сбросить все настройки? Это действие необратимо!'"
+          (click)="onReset()"
+        >
+          Сбросить настройки
+        </button>
+      </div>
+    </div>
+
+    <div class="status-box">
+      <strong>Статус последнего действия:</strong>
+      <span class="status-text">{{ lastAction() }}</span>
+    </div>
+  </section>
+
+  <section class="info-card">
+    <h3>Как это работает</h3>
+    <p>
+      Директива перехватывает событие <code>click</code>, предотвращает его стандартное поведение и
+      всплытие, а затем вызывает стандартное окно подтверждения (<code>window.confirm</code>).
+    </p>
+    <p>Если пользователь нажимает "ОК", директива генерирует событие <code>(confirm)</code>.</p>
+    <pre><code>&lt;button
+  [appConfirm]="'Вы уверены?'"
+  (confirm)="doSomething()"&gt;
+  Action
+&lt;/button&gt;</code></pre>
+  </section>
+</div>

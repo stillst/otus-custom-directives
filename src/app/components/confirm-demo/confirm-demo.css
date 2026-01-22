@@ -1,0 +1,126 @@
+.demo-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #2d3436;
+}
+
+header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #636e72;
+  font-size: 1.1rem;
+}
+
+.demo-card,
+.info-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  border: 1px solid #f1f2f6;
+}
+
+h2,
+h3 {
+  margin-top: 0;
+  color: #2d3436;
+  border-bottom: 2px solid #f1f2f6;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.action-item label {
+  font-weight: 500;
+  color: #636e72;
+}
+
+.btn {
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+
+.btn-danger {
+  background: #ff7675;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #d63031;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(214, 48, 49, 0.3);
+}
+
+.btn-warning {
+  background: #fab1a0;
+  color: #d63031;
+}
+
+.btn-warning:hover {
+  background: #e17055;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(225, 112, 85, 0.3);
+}
+
+.status-box {
+  background: #f1f2f6;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.status-text {
+  color: #0984e3;
+  font-style: italic;
+}
+
+pre {
+  background: #2d3436;
+  color: #dfe6e9;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+code {
+  font-family: 'Fira Code', monospace;
+}
