@@ -17,6 +17,7 @@ import { RouterLink } from '@angular/router';
           <a routerLink="/tooltip" class="btn-tooltip"> Tooltip Demo </a>
           <a routerLink="/input-mask" class="btn-mask"> Input Mask Demo </a>
           <a routerLink="/intersection" class="btn-intersection"> Intersection Demo </a>
+          <a routerLink="/metrics" class="btn-metrics"> Metrics Demo </a>
         </div>
       </div>
     </div>
@@ -68,7 +69,8 @@ import { RouterLink } from '@angular/router';
     .btn-secondary,
     .btn-tooltip,
     .btn-mask,
-    .btn-intersection {
+    .btn-intersection,
+    .btn-metrics {
       display: inline-block;
       padding: 1rem 2rem;
       border-radius: 0.75rem;
@@ -108,11 +110,17 @@ import { RouterLink } from '@angular/router';
       color: white;
     }
 
+    .btn-metrics {
+      background: #ec4899;
+      color: white;
+    }
+
     .btn-primary:hover,
     .btn-secondary:hover,
     .btn-tooltip:hover,
     .btn-mask:hover,
-    .btn-intersection:hover {
+    .btn-intersection:hover,
+    .btn-metrics:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
     }
@@ -131,6 +139,10 @@ import { RouterLink } from '@angular/router';
 
     .btn-intersection:hover {
       background: #7c3aed;
+    }
+
+    .btn-metrics:hover {
+      background: #db2777;
     }
   `,
 })

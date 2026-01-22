@@ -4,8 +4,8 @@ import { HomeComponent } from './components/home/home';
 import { DisableInteractionDemo } from './components/disable-interaction-demo/disable-interaction-demo';
 import { TooltipDemo } from './components/tooltip-demo/tooltip-demo';
 import { InputMaskDemo } from './components/input-mask-demo/input-mask-demo';
-
 import { IntersectionDemo } from './components/intersection-demo/intersection-demo';
+import { MetricsDemo } from './components/metrics-demo/metrics-demo';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -14,4 +14,5 @@ export const routes: Routes = [
   { path: 'tooltip', component: TooltipDemo },
   { path: 'input-mask', component: InputMaskDemo },
   { path: 'intersection', component: IntersectionDemo },
+  { path: 'metrics', component: MetricsDemo },
 ];

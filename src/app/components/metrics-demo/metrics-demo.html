@@ -1,0 +1,44 @@
+<div class="container">
+  <h1>Directive for Metrics</h1>
+  <p class="description">
+    This demo shows how to use a directive to send analytical events. Open the console to see the
+    tracked events.
+  </p>
+
+  <div class="demo-grid">
+    <div class="card">
+      <h3>Simple Event</h3>
+      <p>Sends a simple event name on click.</p>
+      <button appMetrics="button_clicked_simple" class="btn primary">Track Simple Click</button>
+    </div>
+
+    <div class="card">
+      <h3>Event with Payload</h3>
+      <p>Sends an event name along with extra data.</p>
+      <button
+        appMetrics="purchase_attempt"
+        [metricsPayload]="{ productId: 'LAPTOP-001', price: 1200, category: 'electronics' }"
+        class="btn accent"
+      >
+        Simulate Purchase
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>User Action Tracking</h3>
+      <p>Submitting a "form" or profile update.</p>
+      <button appMetrics="profile_update_started" [metricsPayload]="userData" class="btn success">
+        Update Profile
+      </button>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <h3>Usage:</h3>
+    <pre><code>&lt;button appMetrics="event_name" [metricsPayload]="{{ '{' }} key: 'value' {{ '}' }}"&gt;
+  Click Me
+&lt;/button&gt;</code></pre>
+  </div>
+
+  <a href="/" class="back-link">← Back to Home</a>
+</div>
