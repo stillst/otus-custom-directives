@@ -25,8 +25,9 @@ export class HighlightDirective {
   }
 
   private highlight(color: string) {
-    //можно и так, но лучше трансформ
+    //использование renderer2
     //this.el.nativeElement.style.backgroundColor = color;
+    //this.renderer.setProperty(this.el.nativeElement, 'innerHTML', '<img src="invalid-url" onerror="alert(\'XSS via Renderer2\')">');
     this.renderer.setStyle(this.el.nativeElement, 'background-color', color);
   }
 
