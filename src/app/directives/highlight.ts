@@ -29,4 +29,28 @@ export class HighlightDirective {
     //this.el.nativeElement.style.backgroundColor = color;
     this.renderer.setStyle(this.el.nativeElement, 'background-color', color);
   }
+
+  ngOnInit() {
+    console.log("ngOnInit")
+  }
+
+  ngOnChanges() {
+    console.log("ngOnChanges")
+  }
+
+  ngDoCheck() {
+    console.log("ngDoCheck")
+  }
+
+  ngAfterContentInit() {
+    console.log("ngAfterContentInit")
+  }
+
+  ngAfterContentChecked() {
+    console.log("ngAfterContentChecked")
+  }
+
+  ngOnDestroy() {
+    console.log("ngOnDestroy")
+  }
 }
