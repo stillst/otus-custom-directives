@@ -53,6 +53,12 @@ export class HighlightDirective implements OnDestroy {
     //можно и так, но лучше трансформ
     //this.el.nativeElement.style.backgroundColor = color;
     this.renderer.setStyle(this.el.nativeElement, 'background-color', color);
+
+    // const children = this.el.nativeElement.querySelectorAll('*');
+    //
+    // children.forEach((child: Element) => {
+    //   this.renderer.setStyle(child, 'background-color', color);
+    // });
   }
 
   private clearTimer() {

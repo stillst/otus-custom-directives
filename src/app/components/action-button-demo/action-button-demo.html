@@ -1,0 +1,193 @@
+<div class="demo-container">
+  <div class="header">
+    <a routerLink="/" class="back-link">← Назад</a>
+    <h1>Action Button с Directive Composition API</h1>
+    <p class="description">
+      Этот компонент демонстрирует использование <strong>Directive Composition API</strong> в Angular.
+      Компонент <code>ActionButton</code> автоматически применяет несколько директив через <code>hostDirectives</code>.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>🎯 Что такое Directive Composition API?</h2>
+    <div class="info-box">
+      <p>
+        <strong>Directive Composition API</strong> позволяет применять директивы к компоненту декларативно,
+        без необходимости явно добавлять их в шаблон. Это особенно полезно для:
+      </p>
+      <ul>
+        <li>Создания переиспользуемых компонентов с встроенным поведением</li>
+        <li>Композиции нескольких директив в один компонент</li>
+        <li>Упрощения шаблонов и улучшения читаемости кода</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🔧 Встроенные директивы в ActionButton</h2>
+    <div class="directives-grid">
+      <div class="directive-card">
+        <h3 appHighlight>HighlightDirective</h3>
+        <p>Подсветка элемента при наведении</p>
+      </div>
+      <div class="directive-card">
+        <h3 appTooltip="Подсказка">TooltipDirective</h3>
+        <p>Отображение всплывающей подсказки</p>
+      </div>
+      <div class="directive-card">
+        <h3 appMetrics>MetricsDirective</h3>
+        <p>Отслеживание событий клика</p>
+      </div>
+      <div class="directive-card">
+        <h3 appConfirm>ConfirmDirective</h3>
+        <p>Запрос подтверждения действия</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>💡 Примеры использования</h2>
+
+    <div class="example-box">
+      <h3>1. Кнопка с подтверждением и метриками</h3>
+      <p>Наведите курсор для подсветки и подсказки. При клике появится запрос подтверждения.</p>
+
+      <app-action-button
+        variant="primary"
+        highlight="#4ade80"
+        [delay]="500"
+        tooltip="Сохранить изменения"
+        eventName="save_button_clicked"
+        [metricsPayload]="{ page: 'action-button-demo', action: 'save' }"
+        confirmMessage="Вы уверены, что хотите сохранить изменения?"
+        (confirm)="onSaveClick()"
+      >
+        💾 Сохранить
+      </app-action-button>
+
+      <div class="code-example">
+        <pre><code>&lt;app-action-button
+  variant="primary"
+  highlight="#4ade80"
+  [delay]="500"
+  tooltip="Сохранить изменения"
+  eventName="save_button_clicked"
+  [metricsPayload]="&#123; page: 'demo', action: 'save' &#125;"
+  confirmMessage="Вы уверены?"
+  (confirm)="onSaveClick()"
+&gt;
+  💾 Сохранить
+&lt;/app-action-button&gt;</code></pre>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <h3>2. Кнопка удаления</h3>
+      <p>Красная кнопка с предупреждением и подтверждением</p>
+
+      <app-action-button
+        variant="danger"
+        highlight="#ff6b6b"
+        [delay]="300"
+        tooltip="Удалить элемент (действие нельзя отменить)"
+        eventName="delete_button_clicked"
+        [metricsPayload]="{ page: 'action-button-demo', action: 'delete' }"
+        confirmMessage="⚠️ Вы действительно хотите удалить? Это действие нельзя отменить!"
+        (confirm)="onDeleteClick()"
+      >
+        🗑️ Удалить
+      </app-action-button>
+
+      <div class="code-example">
+        <pre><code>&lt;app-action-button
+  variant="danger"
+  highlight="#ff6b6b"
+  tooltip="Удалить элемент"
+  confirmMessage="⚠️ Вы действительно хотите удалить?"
+  (confirm)="onDeleteClick()"
+&gt;
+  🗑️ Удалить
+&lt;/app-action-button&gt;</code></pre>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <h3>3. Простая кнопка без подтверждения</h3>
+      <p>Если не указать confirmMessage, подтверждение не будет запрошено</p>
+
+      <app-action-button
+        variant="secondary"
+        highlight="#a78bfa"
+        [delay]="200"
+        tooltip="Просто кликните!"
+        eventName="simple_button_clicked"
+        [metricsPayload]="{ page: 'action-button-demo', action: 'simple' }"
+        (confirm)="onSimpleClick()"
+      >
+        ✨ Простая кнопка
+      </app-action-button>
+
+      <div class="code-example">
+        <pre><code>&lt;app-action-button
+  variant="secondary"
+  highlight="#a78bfa"
+  tooltip="Просто кликните!"
+  eventName="simple_clicked"
+  (confirm)="onSimpleClick()"
+&gt;
+  ✨ Простая кнопка
+&lt;/app-action-button&gt;</code></pre>
+      </div>
+    </div>
+
+    @if (message) {
+      <div class="result-box">
+        <strong>Результат:</strong> {{ message }}
+      </div>
+    }
+  </div>
+
+  <div class="section">
+    <h2>📝 Код компонента</h2>
+    <div class="info-box">
+      <p>В компоненте <code>ActionButton</code> используется свойство <code>hostDirectives</code>:</p>
+      <div class="code-example">
+        <pre><code>&#64;Component(&#123;
+  selector: 'app-action-button',
+  hostDirectives: [
+    &#123;
+      directive: HighlightDirective,
+      inputs: ['highlight', 'delay'],
+    &#125;,
+    &#123;
+      directive: TooltipDirective,
+      inputs: ['tooltip'],
+    &#125;,
+    &#123;
+      directive: MetricsDirective,
+      inputs: ['appMetrics: eventName', 'metricsPayload'],
+    &#125;,
+    &#123;
+      directive: ConfirmDirective,
+      inputs: ['appConfirm: confirmMessage'],
+      outputs: ['confirm'],
+    &#125;,
+  ],
+&#125;)
+export class ActionButtonComponent &#123; ... &#125;</code></pre>
+      </div>
+      <p>
+        <strong>Преимущества:</strong> Все директивы применяются автоматически к хост-элементу компонента,
+        не нужно добавлять их вручную в каждом месте использования!
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🔍 Проверьте консоль браузера</h2>
+    <p class="note">
+      Откройте DevTools (F12) и посмотрите логи от MetricsService при клике на кнопки.
+      Вы увидите отправку метрик с указанными payload данными.
+    </p>
+  </div>
+</div>

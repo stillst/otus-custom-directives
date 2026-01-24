@@ -1,0 +1,29 @@
+.action-button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.action-button:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+.action-button.primary {
+  background-color: peachpuff;
+  color: white;
+}
+
+.action-button.secondary {
+  background-color:darkmagenta;
+  color: white;
+}
+
+.action-button.danger {
+  background-color: khaki;
+  color: white;
+}
