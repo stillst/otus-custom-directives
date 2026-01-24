@@ -50,7 +50,8 @@ import { RouterLink } from '@angular/router';
       font-size: 3.5rem;
       font-weight: 900;
       margin-bottom: 1.5rem;
-      letter-spacing: -0.05em;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     p {
