@@ -5,10 +5,10 @@ import { Permission, PermissionService } from '../services/permission.service';
  * Контекст, передаваемый в else-шаблон директивы.
  * Содержит информацию о причине отказа в доступе.
  */
-export interface HasPermissionElseContext {
+export interface HasPermissionContext {
   /** Список отсутствующих разрешений */
   $implicit: Permission[];
-  /** Все требуемые разрешения */
+  /** Все разрешения текущего пользователя */
   userPermissions: Permission[];
   /** Режим проверки */
   mode: 'all' | 'any';
@@ -59,7 +59,17 @@ export interface HasPermissionElseContext {
   selector: '[appHasPermission]',
 })
 export class HasPermissionDirective {
-  private readonly templateRef = inject(TemplateRef<unknown>);
+  /**
+   * Статический гард для типизации контекста в шаблоне.
+   */
+  static ngTemplateContextGuard(
+    dir: HasPermissionDirective,
+    ctx: any,
+  ): ctx is HasPermissionContext {
+    return true;
+  }
+
+  private readonly templateRef = inject(TemplateRef<HasPermissionContext>);
   private readonly viewContainer = inject(ViewContainerRef);
   private readonly permissionService = inject(PermissionService);
 
@@ -76,7 +86,7 @@ export class HasPermissionDirective {
   /**
    * Альтернативный шаблон, отображаемый при отсутствии разрешений.
    */
-  readonly appHasPermissionElse = input<TemplateRef<HasPermissionElseContext> | null>(null);
+  readonly appHasPermissionElse = input<TemplateRef<HasPermissionContext> | null>(null);
 
   private hasView = false;
   private hasElseView = false;
@@ -126,8 +136,8 @@ export class HasPermissionDirective {
    */
   private updateView(
     hasPermission: boolean,
-    elseTemplate: TemplateRef<HasPermissionElseContext> | null,
-    elseContext: HasPermissionElseContext,
+    elseTemplate: TemplateRef<HasPermissionContext> | null,
+    elseContext: HasPermissionContext,
   ): void {
     const shouldShowMain = hasPermission;
     const shouldShowElse = !hasPermission && elseTemplate !== null;
@@ -144,7 +154,8 @@ export class HasPermissionDirective {
 
     // Показываем нужный шаблон
     if (shouldShowMain) {
-      this.viewContainer.createEmbeddedView(this.templateRef);
+      // Передаём контекст и в основной шаблон (missingPermissions будет [])
+      this.viewContainer.createEmbeddedView(this.templateRef, elseContext);
       this.hasView = true;
     } else if (shouldShowElse) {
       // Передаём контекст в else-шаблон с информацией об отсутствующих разрешениях

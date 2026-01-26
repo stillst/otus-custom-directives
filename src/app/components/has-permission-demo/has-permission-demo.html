@@ -93,23 +93,31 @@
 
       <div class="result">
         <div
-          *appHasPermission="['admin:access', 'user:delete', 'settings:edit']; else accessDenied"
+          *appHasPermission="['admin:access', 'user:delete', 'settings:edit'];
+          let missing;
+          let userPermissions = userPermissions;
+          let mode2 = mode;
+          else accessDenied;"
           class="success-box"
         >
           ✅ У вас есть все необходимые разрешения!
         </div>
-        <ng-template #accessDenied let-missing let-userPermissions="userPermissions" let-mode="mode">
+        <ng-template
+          #accessDenied
+          let-missing
+          let-userPermissions="userPermissions"
+          let-mode="mode"
+        >
           <div class="warning-box">
             <strong>⚠️ Доступ запрещён</strong>
             <p style="margin: 8px 0 4px">
               <strong>Отсутствуют разрешения:</strong>
+              {{  mode }}
               @for (perm of missing; track perm) {
                 <span class="badge" style="background: #dc3545; margin: 2px">{{ perm }}</span>
               }
             </p>
-            <p style="margin: 4px 0">
-              <strong>Режим</strong> ({{ mode }})
-            </p>
+            <p style="margin: 4px 0"><strong>Режим</strong> ({{ mode }})</p>
             <p style="margin: 4px 0">
               <strong>Разрешения пользователя:</strong>
               @for (perm of userPermissions; track perm) {
