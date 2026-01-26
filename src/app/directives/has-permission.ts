@@ -2,6 +2,19 @@ import { Directive, effect, inject, input, TemplateRef, ViewContainerRef } from 
 import { Permission, PermissionService } from '../services/permission.service';
 
 /**
+ * Контекст, передаваемый в else-шаблон директивы.
+ * Содержит информацию о причине отказа в доступе.
+ */
+export interface HasPermissionElseContext {
+  /** Список отсутствующих разрешений */
+  $implicit: Permission[];
+  /** Все требуемые разрешения */
+  userPermissions: Permission[];
+  /** Режим проверки */
+  mode: 'all' | 'any';
+}
+
+/**
  * Структурная директива для условного отображения элементов
  * на основе разрешений пользователя.
  *
@@ -29,6 +42,17 @@ import { Permission, PermissionService } from '../services/permission.service';
  * <ng-template #noPermission>
  *   <div>У вас нет доступа к этому разделу</div>
  * </ng-template>
+ *
+ * <!-- С else блоком и контекстом -->
+ * <div *appHasPermission="['admin:access', 'user:delete']; else denied">
+ *   Контент для администраторов
+ * </div>
+ * <ng-template #denied let-missing let-required="required" let-mode="mode">
+ *   <div>
+ *     Отсутствуют разрешения: {{ missing.join(', ') }}
+ *     <br>Требуется ({{ mode }}): {{ required.join(', ') }}
+ *   </div>
+ * </ng-template>
  * ```
  */
 @Directive({
@@ -52,7 +76,7 @@ export class HasPermissionDirective {
   /**
    * Альтернативный шаблон, отображаемый при отсутствии разрешений.
    */
-  readonly appHasPermissionElse = input<TemplateRef<unknown> | null>(null);
+  readonly appHasPermissionElse = input<TemplateRef<HasPermissionElseContext> | null>(null);
 
   private hasView = false;
   private hasElseView = false;
@@ -65,30 +89,46 @@ export class HasPermissionDirective {
       const elseTemplate = this.appHasPermissionElse();
 
       // Подписываемся на изменения permissions из сервиса
-      this.permissionService.permissions();
 
-      const hasPermission = this.checkPermission(permissions, mode);
-      this.updateView(hasPermission, elseTemplate);
+
+      const permissionArray = Array.isArray(permissions) ? permissions : [permissions];
+      const hasPermission = this.checkPermission(permissionArray, mode);
+      const missingPermissions = this.getMissingPermissions(permissionArray);
+
+      this.updateView(hasPermission, elseTemplate, {
+        $implicit: missingPermissions,
+        userPermissions: this.permissionService.permissions(),
+        mode,
+      });
     });
   }
 
   /**
    * Проверяет наличие разрешений.
    */
-  private checkPermission(permissions: Permission | Permission[], mode: 'all' | 'any'): boolean {
-    const permissionArray = Array.isArray(permissions) ? permissions : [permissions];
-
+  private checkPermission(permissions: Permission[], mode: 'all' | 'any'): boolean {
     if (mode === 'any') {
-      return this.permissionService.hasAnyPermission(permissionArray);
+      return this.permissionService.hasAnyPermission(permissions);
     }
 
-    return this.permissionService.hasAllPermissions(permissionArray);
+    return this.permissionService.hasAllPermissions(permissions);
+  }
+
+  /**
+   * Возвращает список отсутствующих разрешений.
+   */
+  private getMissingPermissions(permissions: Permission[]): Permission[] {
+    return permissions.filter((p) => !this.permissionService.hasPermission(p));
   }
 
   /**
    * Обновляет представление на основе результата проверки.
    */
-  private updateView(hasPermission: boolean, elseTemplate: TemplateRef<unknown> | null): void {
+  private updateView(
+    hasPermission: boolean,
+    elseTemplate: TemplateRef<HasPermissionElseContext> | null,
+    elseContext: HasPermissionElseContext,
+  ): void {
     const shouldShowMain = hasPermission;
     const shouldShowElse = !hasPermission && elseTemplate !== null;
 
@@ -107,7 +147,8 @@ export class HasPermissionDirective {
       this.viewContainer.createEmbeddedView(this.templateRef);
       this.hasView = true;
     } else if (shouldShowElse) {
-      this.viewContainer.createEmbeddedView(elseTemplate);
+      // Передаём контекст в else-шаблон с информацией об отсутствующих разрешениях
+      this.viewContainer.createEmbeddedView(elseTemplate, elseContext);
       this.hasElseView = true;
     }
   }

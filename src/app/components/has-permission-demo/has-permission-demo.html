@@ -84,9 +84,46 @@
       </div>
     </div>
 
-    <!-- Пример 4: Вложенные проверки -->
+    <!-- Пример 4: Передача данных в else-шаблон -->
     <div class="example-card">
-      <h3>4. Комбинированные проверки</h3>
+      <h3>4. Передача данных в else-шаблон</h3>
+      <code class="code-block"
+        >*appHasPermission="[...]; else denied" + let-missing let-required="required"</code
+      >
+
+      <div class="result">
+        <div
+          *appHasPermission="['admin:access', 'user:delete', 'settings:edit']; else accessDenied"
+          class="success-box"
+        >
+          ✅ У вас есть все необходимые разрешения!
+        </div>
+        <ng-template #accessDenied let-missing let-userPermissions="userPermissions" let-mode="mode">
+          <div class="warning-box">
+            <strong>⚠️ Доступ запрещён</strong>
+            <p style="margin: 8px 0 4px">
+              <strong>Отсутствуют разрешения:</strong>
+              @for (perm of missing; track perm) {
+                <span class="badge" style="background: #dc3545; margin: 2px">{{ perm }}</span>
+              }
+            </p>
+            <p style="margin: 4px 0">
+              <strong>Режим</strong> ({{ mode }})
+            </p>
+            <p style="margin: 4px 0">
+              <strong>Разрешения пользователя:</strong>
+              @for (perm of userPermissions; track perm) {
+                <span class="badge" style="background: #6c757d; margin: 2px">{{ perm }}</span>
+              }
+            </p>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Пример 5: Вложенные проверки -->
+    <div class="example-card">
+      <h3>5. Комбинированные проверки</h3>
       <code class="code-block">Вложенные директивы для сложной логики</code>
 
       <div class="result">
@@ -100,9 +137,9 @@
       </div>
     </div>
 
-    <!-- Пример 5: Карточки функционала -->
+    <!-- Пример 6: Карточки функционала -->
     <div class="example-card">
-      <h3>5. Практический пример: панель управления</h3>
+      <h3>6. Практический пример: панель управления</h3>
 
       <div class="dashboard-preview">
         <div class="dashboard-card" *appHasPermission="'user:read'">
