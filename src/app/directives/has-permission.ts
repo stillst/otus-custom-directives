@@ -15,6 +15,27 @@ export interface HasPermissionContext {
 }
 
 /**
+ * Вспомогательная директива для типизации контекста в else-блоках.
+ * Применяется к ng-template.
+ *
+ * @example
+ * <ng-template appHasPermissionElse let-missing let-userPerms="userPermissions">
+ *   ...
+ * </ng-template>
+ */
+@Directive({
+  selector: 'ng-template[appHasPermissionElse]',
+})
+export class HasPermissionElseDirective {
+  static ngTemplateContextGuard(
+    dir: HasPermissionElseDirective,
+    ctx: any,
+  ): ctx is HasPermissionContext {
+    return true;
+  }
+}
+
+/**
  * Структурная директива для условного отображения элементов
  * на основе разрешений пользователя.
  *
@@ -99,7 +120,6 @@ export class HasPermissionDirective {
       const elseTemplate = this.appHasPermissionElse();
 
       // Подписываемся на изменения permissions из сервиса
-
 
       const permissionArray = Array.isArray(permissions) ? permissions : [permissions];
       const hasPermission = this.checkPermission(permissionArray, mode);

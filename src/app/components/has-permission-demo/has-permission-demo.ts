@@ -1,13 +1,16 @@
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TitleCasePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { HasPermissionDirective } from '../../directives/has-permission';
+import {
+  HasPermissionDirective,
+  HasPermissionElseDirective,
+} from '../../directives/has-permission';
 import { PermissionService, Role, Permission } from '../../services/permission.service';
 
 @Component({
   selector: 'app-has-permission-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, HasPermissionDirective, TitleCasePipe],
+  imports: [RouterLink, HasPermissionDirective, HasPermissionElseDirective, TitleCasePipe],
   templateUrl: './has-permission-demo.html',
   styleUrl: './has-permission-demo.css',
 })
