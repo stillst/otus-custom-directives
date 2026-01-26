@@ -3,11 +3,11 @@ import { Injectable, signal, computed } from '@angular/core';
 /**
  * Типы разрешений в системе.
  */
-export type Permission = 
-  | 'user:read' 
-  | 'user:write' 
+export type Permission =
+  | 'user:read'
+  | 'user:write'
   | 'user:delete'
-  | 'admin:access' 
+  | 'admin:access'
   | 'admin:manage'
   | 'reports:view'
   | 'reports:export'
@@ -23,7 +23,7 @@ export type Role = 'guest' | 'user' | 'manager' | 'admin';
  */
 const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   guest: ['user:read'],
-  user: ['user:read', 'user:write', 'reports:view'],
+  user: ['user:read', 'user:write', 'user:delete'],
   manager: ['user:read', 'user:write', 'reports:view', 'reports:export', 'settings:edit'],
   admin: [
     'user:read',
@@ -39,7 +39,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
 
 /**
  * Сервис для управления правами доступа пользователя.
- * 
+ *
  * Это замоканная реализация, которая позволяет симулировать
  * различные роли и проверять разрешения.
  */

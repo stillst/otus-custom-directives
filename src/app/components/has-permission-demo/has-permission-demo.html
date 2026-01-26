@@ -40,15 +40,12 @@
       <code class="code-block">*appHasPermission="'admin:access'"</code>
 
       <div class="result">
-        <div *appHasPermission="'admin:access'" class="success-box">
+        <div *appHasPermission="'admin:access'; else warning1" class="success-box">
           ✅ У вас есть доступ администратора!
         </div>
-
-<!--        @if (!permissionService.hasPermission('admin:access')) {-->
-<!--          <div class="warning-box">-->
-<!--            ⚠️ Требуется разрешение admin:access-->
-<!--          </div>-->
-<!--        }-->
+        <ng-template #warning1>
+          <div class="warning-box">⚠️ Требуется разрешение admin:access</div>
+        </ng-template>
       </div>
     </div>
 
@@ -58,33 +55,32 @@
       <code class="code-block">*appHasPermission="['user:write', 'user:delete']"</code>
 
       <div class="result">
-        <div *appHasPermission="['user:write', 'user:delete']" class="success-box">
+        <div *appHasPermission="['user:write', 'user:delete']; else warning2" class="success-box">
           ✅ Вы можете редактировать и удалять пользователей
         </div>
-
-<!--        @if (!permissionService.hasAllPermissions(['user:write', 'user:delete'])) {-->
-<!--          <div class="warning-box">-->
-<!--            ⚠️ Требуются разрешения: user:write И user:delete-->
-<!--          </div>-->
-<!--        }-->
+        <ng-template #warning2>
+          <div class="warning-box">⚠️ Требуются разрешения: user:write И user:delete</div>
+        </ng-template>
       </div>
     </div>
 
     <!-- Пример 3: Любое из разрешений (ANY) -->
     <div class="example-card">
       <h3>3. Любое из разрешений (mode: 'any')</h3>
-      <code class="code-block">*appHasPermission="['admin:access', 'reports:export']; mode: 'any'"</code>
+      <code class="code-block"
+        >*appHasPermission="['admin:access', 'reports:export']; mode: 'any'"</code
+      >
 
       <div class="result">
-        <div *appHasPermission="['admin:access', 'reports:export']; mode: 'any'" class="success-box">
+        <div
+          *appHasPermission="['admin:access', 'reports:export']; mode: 'any'; else: warning3"
+          class="success-box"
+        >
           ✅ Вы можете экспортировать отчёты
         </div>
-
-<!--        @if (!permissionService.hasAnyPermission(['admin:access', 'reports:export'])) {-->
-<!--          <div class="warning-box">-->
-<!--            ⚠️ Требуется одно из: admin:access ИЛИ reports:export-->
-<!--          </div>-->
-<!--        }-->
+        <ng-template #warning3>
+          <div class="warning-box">⚠️ Требуется одно из: admin:access ИЛИ reports:export</div>
+        </ng-template>
       </div>
     </div>
 

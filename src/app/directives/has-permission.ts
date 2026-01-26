@@ -1,11 +1,4 @@
-import {
-  Directive,
-  effect,
-  inject,
-  input,
-  TemplateRef,
-  ViewContainerRef,
-} from '@angular/core';
+import { Directive, effect, inject, input, TemplateRef, ViewContainerRef } from '@angular/core';
 import { Permission, PermissionService } from '../services/permission.service';
 
 /**
@@ -28,6 +21,14 @@ import { Permission, PermissionService } from '../services/permission.service';
  * <div *appHasPermission="['admin:access', 'reports:export']; mode: 'any'">
  *   Достаточно одного из разрешений
  * </div>
+ *
+ * <!-- С else блоком -->
+ * <div *appHasPermission="'admin:access'; else noPermission">
+ *   Контент для администраторов
+ * </div>
+ * <ng-template #noPermission>
+ *   <div>У вас нет доступа к этому разделу</div>
+ * </ng-template>
  * ```
  */
 @Directive({
@@ -48,29 +49,33 @@ export class HasPermissionDirective {
    */
   readonly appHasPermissionMode = input<'all' | 'any'>('all');
 
+  /**
+   * Альтернативный шаблон, отображаемый при отсутствии разрешений.
+   */
+  readonly appHasPermissionElse = input<TemplateRef<unknown> | null>(null);
+
   private hasView = false;
+  private hasElseView = false;
 
   constructor() {
     // Используем effect для реактивного обновления при смене роли
     effect(() => {
       const permissions = this.appHasPermission();
       const mode = this.appHasPermissionMode();
+      const elseTemplate = this.appHasPermissionElse();
 
       // Подписываемся на изменения permissions из сервиса
       this.permissionService.permissions();
 
       const hasPermission = this.checkPermission(permissions, mode);
-      this.updateView(hasPermission);
+      this.updateView(hasPermission, elseTemplate);
     });
   }
 
   /**
    * Проверяет наличие разрешений.
    */
-  private checkPermission(
-    permissions: Permission | Permission[],
-    mode: 'all' | 'any'
-  ): boolean {
+  private checkPermission(permissions: Permission | Permission[], mode: 'all' | 'any'): boolean {
     const permissionArray = Array.isArray(permissions) ? permissions : [permissions];
 
     if (mode === 'any') {
@@ -83,15 +88,27 @@ export class HasPermissionDirective {
   /**
    * Обновляет представление на основе результата проверки.
    */
-  private updateView(hasPermission: boolean): void {
-    if (hasPermission && !this.hasView) {
-      // Показываем шаблон
+  private updateView(hasPermission: boolean, elseTemplate: TemplateRef<unknown> | null): void {
+    const shouldShowMain = hasPermission;
+    const shouldShowElse = !hasPermission && elseTemplate !== null;
+
+    // Если состояние не изменилось, ничего не делаем
+    if (this.hasView === shouldShowMain && this.hasElseView === shouldShowElse) {
+      return;
+    }
+
+    // Очищаем контейнер
+    this.viewContainer.clear();
+    this.hasView = false;
+    this.hasElseView = false;
+
+    // Показываем нужный шаблон
+    if (shouldShowMain) {
       this.viewContainer.createEmbeddedView(this.templateRef);
       this.hasView = true;
-    } else if (!hasPermission && this.hasView) {
-      // Скрываем шаблон
-      this.viewContainer.clear();
-      this.hasView = false;
+    } else if (shouldShowElse) {
+      this.viewContainer.createEmbeddedView(elseTemplate);
+      this.hasElseView = true;
     }
   }
 }
