@@ -9,6 +9,7 @@ import { MetricsDemo } from './components/metrics-demo/metrics-demo';
 import { ConfirmDemo } from './components/confirm-demo/confirm-demo';
 import { MatButtonColorDemo } from './components/mat-button-color-demo/mat-button-color-demo';
 import { ActionButtonDemo } from './components/action-button-demo/action-button-demo';
+import { HasPermissionDemo } from './components/has-permission-demo/has-permission-demo';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -21,4 +22,5 @@ export const routes: Routes = [
   { path: 'confirm', component: ConfirmDemo },
   { path: 'mat-button-color', component: MatButtonColorDemo },
   { path: 'action-button', component: ActionButtonDemo },
+  { path: 'has-permission', component: HasPermissionDemo },
 ];

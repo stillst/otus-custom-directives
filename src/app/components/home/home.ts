@@ -21,6 +21,7 @@ import { RouterLink } from '@angular/router';
           <a routerLink="/confirm" class="btn-confirm"> Action Confirmation </a>
           <a routerLink="/mat-button-color" class="btn-mat-color"> Mat Button Color </a>
           <a routerLink="/action-button" class="btn-action-composition"> 🚀 Directive Composition API </a>
+          <a routerLink="/has-permission" class="btn-permission"> 🔐 Has Permission </a>
         </div>
       </div>
     </div>
@@ -77,7 +78,8 @@ import { RouterLink } from '@angular/router';
     .btn-metrics,
     .btn-confirm,
     .btn-mat-color,
-    .btn-action-composition {
+    .btn-action-composition,
+    .btn-permission {
       display: inline-block;
       padding: 1rem 2rem;
       border-radius: 0.75rem;
@@ -139,6 +141,12 @@ import { RouterLink } from '@angular/router';
       font-size: 1.2rem;
     }
 
+    .btn-permission {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+      color: white;
+      border: 2px solid #64b5f6;
+    }
+
     .btn-primary:hover,
     .btn-secondary:hover,
     .btn-tooltip:hover,
@@ -147,7 +155,8 @@ import { RouterLink } from '@angular/router';
     .btn-metrics:hover,
     .btn-confirm:hover,
     .btn-mat-color:hover,
-    .btn-action-composition:hover {
+    .btn-action-composition:hover,
+    .btn-permission:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
     }
@@ -183,6 +192,11 @@ import { RouterLink } from '@angular/router';
     .btn-action-composition:hover {
       background: linear-gradient(135deg, #5568d3 0%, #6a3f94 100%);
       transform: translateY(-3px) scale(1.02);
+    }
+
+    .btn-permission:hover {
+      background: linear-gradient(135deg, #2a4a6f 0%, #1a2b3a 100%);
+      border-color: #90caf9;
     }
   `,
 })

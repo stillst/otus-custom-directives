@@ -1,0 +1,206 @@
+<div class="demo-container">
+  <header class="demo-header">
+    <a routerLink="/" class="back-link">← Назад</a>
+    <h1>HasPermission Директива</h1>
+    <p class="subtitle">Структурная директива для условного отображения на основе разрешений</p>
+  </header>
+
+  <!-- Селектор роли -->
+  <section class="role-selector">
+    <h2>Выберите роль пользователя</h2>
+    <div class="role-controls">
+      <select
+        [value]="permissionService.currentRole()"
+        (change)="onRoleChange($event)"
+        class="role-select"
+      >
+        @for (role of roles; track role) {
+          <option [value]="role">{{ role | titlecase }}</option>
+        }
+      </select>
+
+      <div class="current-permissions">
+        <h3>Текущие разрешения:</h3>
+        <div class="permission-badges">
+          @for (permission of permissionService.permissions(); track permission) {
+            <span class="badge">{{ permission }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Примеры использования -->
+  <section class="examples">
+    <h2>Примеры использования</h2>
+
+    <!-- Пример 1: Одно разрешение -->
+    <div class="example-card">
+      <h3>1. Проверка одного разрешения</h3>
+      <code class="code-block">*appHasPermission="'admin:access'"</code>
+
+      <div class="result">
+        <div *appHasPermission="'admin:access'" class="success-box">
+          ✅ У вас есть доступ администратора!
+        </div>
+
+<!--        @if (!permissionService.hasPermission('admin:access')) {-->
+<!--          <div class="warning-box">-->
+<!--            ⚠️ Требуется разрешение admin:access-->
+<!--          </div>-->
+<!--        }-->
+      </div>
+    </div>
+
+    <!-- Пример 2: Несколько разрешений (ALL) -->
+    <div class="example-card">
+      <h3>2. Все разрешения должны быть (mode: 'all')</h3>
+      <code class="code-block">*appHasPermission="['user:write', 'user:delete']"</code>
+
+      <div class="result">
+        <div *appHasPermission="['user:write', 'user:delete']" class="success-box">
+          ✅ Вы можете редактировать и удалять пользователей
+        </div>
+
+<!--        @if (!permissionService.hasAllPermissions(['user:write', 'user:delete'])) {-->
+<!--          <div class="warning-box">-->
+<!--            ⚠️ Требуются разрешения: user:write И user:delete-->
+<!--          </div>-->
+<!--        }-->
+      </div>
+    </div>
+
+    <!-- Пример 3: Любое из разрешений (ANY) -->
+    <div class="example-card">
+      <h3>3. Любое из разрешений (mode: 'any')</h3>
+      <code class="code-block">*appHasPermission="['admin:access', 'reports:export']; mode: 'any'"</code>
+
+      <div class="result">
+        <div *appHasPermission="['admin:access', 'reports:export']; mode: 'any'" class="success-box">
+          ✅ Вы можете экспортировать отчёты
+        </div>
+
+<!--        @if (!permissionService.hasAnyPermission(['admin:access', 'reports:export'])) {-->
+<!--          <div class="warning-box">-->
+<!--            ⚠️ Требуется одно из: admin:access ИЛИ reports:export-->
+<!--          </div>-->
+<!--        }-->
+      </div>
+    </div>
+
+    <!-- Пример 4: Вложенные проверки -->
+    <div class="example-card">
+      <h3>4. Комбинированные проверки</h3>
+      <code class="code-block">Вложенные директивы для сложной логики</code>
+
+      <div class="result">
+        <div *appHasPermission="'user:read'" class="info-box">
+          📖 Базовый контент (user:read)
+
+          <div *appHasPermission="'settings:edit'" class="nested-box">
+            ⚙️ Настройки доступны (settings:edit)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Пример 5: Карточки функционала -->
+    <div class="example-card">
+      <h3>5. Практический пример: панель управления</h3>
+
+      <div class="dashboard-preview">
+        <div class="dashboard-card" *appHasPermission="'user:read'">
+          <span class="icon">👥</span>
+          <span>Просмотр пользователей</span>
+        </div>
+
+        <div class="dashboard-card" *appHasPermission="'user:write'">
+          <span class="icon">✏️</span>
+          <span>Редактирование</span>
+        </div>
+
+        <div class="dashboard-card danger" *appHasPermission="'user:delete'">
+          <span class="icon">🗑️</span>
+          <span>Удаление</span>
+        </div>
+
+        <div class="dashboard-card admin" *appHasPermission="'admin:manage'">
+          <span class="icon">🛡️</span>
+          <span>Управление системой</span>
+        </div>
+
+        <div class="dashboard-card" *appHasPermission="'reports:view'">
+          <span class="icon">📊</span>
+          <span>Отчёты</span>
+        </div>
+
+        <div class="dashboard-card" *appHasPermission="'reports:export'">
+          <span class="icon">📥</span>
+          <span>Экспорт</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Документация -->
+  <section class="documentation">
+    <h2>API Директивы</h2>
+
+    <div class="api-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Input</th>
+            <th>Тип</th>
+            <th>По умолчанию</th>
+            <th>Описание</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>appHasPermission</code></td>
+            <td><code>Permission | Permission[]</code></td>
+            <td>—</td>
+            <td>Требуемое разрешение или массив разрешений</td>
+          </tr>
+          <tr>
+            <td><code>appHasPermissionMode</code></td>
+            <td><code>'all' | 'any'</code></td>
+            <td><code>'all'</code></td>
+            <td>Режим проверки: все или любое</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="roles-table">
+      <h3>Роли и их разрешения</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Роль</th>
+            <th>Разрешения</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Guest</strong></td>
+            <td>user:read</td>
+          </tr>
+          <tr>
+            <td><strong>User</strong></td>
+            <td>user:read, user:write, reports:view</td>
+          </tr>
+          <tr>
+            <td><strong>Manager</strong></td>
+            <td>user:read, user:write, reports:view, reports:export, settings:edit</td>
+          </tr>
+          <tr>
+            <td><strong>Admin</strong></td>
+            <td>Все разрешения</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

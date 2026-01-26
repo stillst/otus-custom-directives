@@ -1,0 +1,288 @@
+.demo-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+  padding: 2rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #e0e0e0;
+}
+
+.demo-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.back-link {
+  display: inline-block;
+  color: #64b5f6;
+  text-decoration: none;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #90caf9;
+}
+
+.demo-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #90a4ae;
+  font-size: 1.1rem;
+}
+
+/* Role Selector */
+.role-selector {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.role-selector h2 {
+  color: white;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.role-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.role-select {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  border-radius: 0.5rem;
+  border: 2px solid #64b5f6;
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.role-select:focus {
+  outline: none;
+  border-color: #90caf9;
+  box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.3);
+}
+
+.current-permissions h3 {
+  color: #90a4ae;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.permission-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.badge {
+  background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+  color: #0d1b2a;
+  padding: 0.35rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Examples */
+.examples {
+  margin-bottom: 2rem;
+}
+
+.examples h2 {
+  color: white;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.example-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.example-card h3 {
+  color: #64b5f6;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.code-block {
+  display: block;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  color: #4fc3f7;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.result {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 0.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.success-box {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(56, 142, 60, 0.2) 100%);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  color: #81c784;
+  margin-bottom: 0.75rem;
+}
+
+.warning-box {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.2) 0%, rgba(245, 124, 0, 0.2) 100%);
+  border: 1px solid rgba(255, 152, 0, 0.4);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  color: #ffb74d;
+}
+
+.info-box {
+  background: linear-gradient(135deg, rgba(33, 150, 243, 0.2) 0%, rgba(25, 118, 210, 0.2) 100%);
+  border: 1px solid rgba(33, 150, 243, 0.4);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  color: #64b5f6;
+}
+
+.nested-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.5rem;
+  border-left: 3px solid #64b5f6;
+}
+
+/* Dashboard Preview */
+.dashboard-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.dashboard-card {
+  background: linear-gradient(135deg, rgba(100, 181, 246, 0.15) 0%, rgba(66, 165, 245, 0.1) 100%);
+  border: 1px solid rgba(100, 181, 246, 0.3);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-card .icon {
+  display: block;
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-card span:last-child {
+  font-size: 0.85rem;
+  color: #b0bec5;
+}
+
+.dashboard-card.danger {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.15) 0%, rgba(229, 57, 53, 0.1) 100%);
+  border-color: rgba(244, 67, 54, 0.3);
+}
+
+.dashboard-card.admin {
+  background: linear-gradient(135deg, rgba(156, 39, 176, 0.15) 0%, rgba(142, 36, 170, 0.1) 100%);
+  border-color: rgba(156, 39, 176, 0.3);
+}
+
+/* Documentation */
+.documentation {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 1rem;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.documentation h2 {
+  color: white;
+  margin-bottom: 1.5rem;
+}
+
+.documentation h3 {
+  color: #90a4ae;
+  margin: 1.5rem 0 1rem;
+  font-size: 1rem;
+}
+
+.api-table,
+.roles-table {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.2);
+  color: #64b5f6;
+  font-weight: 600;
+}
+
+td code {
+  background: rgba(100, 181, 246, 0.2);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  color: #4fc3f7;
+}
+
+@media (max-width: 768px) {
+  .demo-container {
+    padding: 1rem;
+  }
+
+  .demo-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .role-controls {
+    flex-direction: column;
+  }
+
+  .dashboard-preview {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,97 @@
+import {
+  Directive,
+  effect,
+  inject,
+  input,
+  TemplateRef,
+  ViewContainerRef,
+} from '@angular/core';
+import { Permission, PermissionService } from '../services/permission.service';
+
+/**
+ * Структурная директива для условного отображения элементов
+ * на основе разрешений пользователя.
+ *
+ * @example
+ * ```html
+ * <!-- Одно разрешение -->
+ * <div *appHasPermission="'admin:access'">
+ *   Только для администраторов
+ * </div>
+ *
+ * <!-- Несколько разрешений (все должны быть) -->
+ * <div *appHasPermission="['user:read', 'user:write']">
+ *   Требуются оба разрешения
+ * </div>
+ *
+ * <!-- Любое из разрешений -->
+ * <div *appHasPermission="['admin:access', 'reports:export']; mode: 'any'">
+ *   Достаточно одного из разрешений
+ * </div>
+ * ```
+ */
+@Directive({
+  selector: '[appHasPermission]',
+})
+export class HasPermissionDirective {
+  private readonly templateRef = inject(TemplateRef<unknown>);
+  private readonly viewContainer = inject(ViewContainerRef);
+  private readonly permissionService = inject(PermissionService);
+
+  /**
+   * Требуемое разрешение или массив разрешений.
+   */
+  readonly appHasPermission = input.required<Permission | Permission[]>();
+
+  /**
+   * Режим проверки: 'all' - все разрешения, 'any' - любое из разрешений.
+   */
+  readonly appHasPermissionMode = input<'all' | 'any'>('all');
+
+  private hasView = false;
+
+  constructor() {
+    // Используем effect для реактивного обновления при смене роли
+    effect(() => {
+      const permissions = this.appHasPermission();
+      const mode = this.appHasPermissionMode();
+
+      // Подписываемся на изменения permissions из сервиса
+      this.permissionService.permissions();
+
+      const hasPermission = this.checkPermission(permissions, mode);
+      this.updateView(hasPermission);
+    });
+  }
+
+  /**
+   * Проверяет наличие разрешений.
+   */
+  private checkPermission(
+    permissions: Permission | Permission[],
+    mode: 'all' | 'any'
+  ): boolean {
+    const permissionArray = Array.isArray(permissions) ? permissions : [permissions];
+
+    if (mode === 'any') {
+      return this.permissionService.hasAnyPermission(permissionArray);
+    }
+
+    return this.permissionService.hasAllPermissions(permissionArray);
+  }
+
+  /**
+   * Обновляет представление на основе результата проверки.
+   */
+  private updateView(hasPermission: boolean): void {
+    if (hasPermission && !this.hasView) {
+      // Показываем шаблон
+      this.viewContainer.createEmbeddedView(this.templateRef);
+      this.hasView = true;
+    } else if (!hasPermission && this.hasView) {
+      // Скрываем шаблон
+      this.viewContainer.clear();
+      this.hasView = false;
+    }
+  }
+}
